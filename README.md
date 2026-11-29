@@ -4,9 +4,28 @@
 
 This project trains a small convolutional network with three residual blocks to classify handwritten digits from 0 through 9. A confusion matrix shows which digits the network mistakes for one another.
 
-## Reproduce the experiment
+## Windows reviewer quick start
 
-Clone the repository and run the following commands in its root directory. The Pixi lock file covers Apple Silicon macOS and x86-64 Linux.
+Use **Git Bash on 64-bit Windows (Intel or AMD)**. Git for Windows provides Git Bash. If you need Git or Pixi, install the missing tool from PowerShell, then close and reopen Git Bash:
+
+```powershell
+winget install --id Git.Git -e
+winget install --id prefix-dev.pixi -e
+```
+
+Download [reproduce-windows.sh](https://raw.githubusercontent.com/hzzzzzhappy/cbio7501-mnist-resnet/main/reproduce-windows.sh). Open Git Bash in the folder containing the script and run:
+
+```bash
+bash reproduce-windows.sh
+```
+
+If you already cloned this repository, run the same command from its root. A standalone copy clones the public repository into the current directory. Pixi installs the locked CPU environment on the first run, and the script verifies MNIST, trains for three epochs and scores all 10,000 test images. Allow time for the first download. Later runs reuse the environment and data.
+
+The terminal prints the number of correct predictions, accuracy, the most frequent mistake and the full path to `results/metrics.json`. For a shorter installation check, `bash reproduce-windows.sh --smoke` runs one synthetic batch through training and evaluation. The full command above produces the review metrics.
+
+## Reproduce the experiment on macOS or Linux
+
+Clone the repository and run the following commands in its root directory. The Pixi lock file also covers Apple Silicon macOS and x86-64 Linux.
 
 ```sh
 pixi install --locked
