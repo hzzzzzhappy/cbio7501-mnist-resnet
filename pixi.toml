@@ -1,0 +1,15 @@
+[workspace]
+name = "cbio7501-pathmnist-resnet"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+numpy = ">=2,<3"
+pytorch-cpu = ">=2.5,<3"
+
+[tasks]
+fetch = "python fetch_data.py"
+smoke = "python run_experiment.py --smoke"
+reproduce = { cmd = "python run_experiment.py", depends-on = ["fetch"] }
