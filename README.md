@@ -90,11 +90,14 @@ cancer-associated stroma (recall 42%), most often predicted as debris.
 Rerunning on the same machine gives byte-identical `results/metrics.json`: the
 seed is fixed and PyTorch runs in deterministic mode. On a different CPU,
 operating system or thread count the floating-point arithmetic takes a
-different path, so the numbers can differ slightly. Treat a test accuracy
-within about ±1.5 percentage points of 84.7% (and a validation accuracy within
-about ±0.5 points of 95.7%) as a successful reproduction. The validation
-numbers vary less because those patches come from the same center as the
-training data.
+different path, and the numbers change. We measured how much by training with
+1 thread instead of 4 on the same machine: validation accuracy 95.90%
+(vs 95.70%), test accuracy 81.98% (vs 84.72%), test macro-F1 0.758 (vs 0.800),
+and the same most frequent error. So treat a **validation accuracy of
+95–96.5%** and a **test accuracy of about 81–87%** as a successful
+reproduction. The test number varies much more than the validation number:
+accuracy in a new center is sensitive to small differences in the trained
+weights, which is itself a finding of this project.
 
 ## Data
 

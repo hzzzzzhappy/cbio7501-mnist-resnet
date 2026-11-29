@@ -172,7 +172,7 @@ The class recognised worst in the new center is
 The patches are only 28 × 28 pixels, much smaller than the 224 × 224 originals,
 and the model is small and trained for a few epochs on CPU. The result is one
 seed: a different seed, CPU or thread count gives slightly different numbers
-(see the README for the expected range). Differences in staining between the
+(the README reports how much the test accuracy moved when only the number of CPU threads changed). Differences in staining between the
 two centers are not corrected.
 
 ## Software
