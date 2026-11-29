@@ -1,17 +1,17 @@
-# Do residual connections improve colorectal tissue classification across centers?
+# Handwritten digit recognition with a ResNet
 
 ## Project description
 
-I will train a small ResNet to classify colorectal tissue in 28 × 28 color histology patches. The comparison model uses the same convolutional layers and number of trainable parameters, with the six identity shortcuts switched off. Pixi will manage the software environment and the commands for downloading the data, training both models, and reproducing the comparison.
+I will train a small residual neural network (ResNet) to recognize handwritten digits from 0 to 9. The model takes a 28 × 28 grayscale image and predicts one digit. I will use Pixi to make the data download, training, and evaluation reproducible.
 
 ## Scientific question
 
-When tested on patches from a different clinical center, does the ResNet achieve a higher macro-F1 score than the matched plain CNN? I will train both on the same 900 patches per tissue class and pair their initial weights and minibatch order across three random seeds. I will select each model’s checkpoint on the official validation split, then report the difference in test macro-F1 for each seed and the mean difference. Macro-F1 gives each of the nine tissue classes equal weight.
+How accurately can the ResNet classify previously unseen handwriting, and which digits does it most often confuse? I will use 55,000 images for training and 5,000 for validation. I will select the checkpoint with the highest validation accuracy, then evaluate it on the 10,000 official test images. I will report overall accuracy and use a confusion matrix to identify the most frequent errors, such as a 4 predicted as a 9.
 
 ## GitHub repository
 
-[hzzzzzhappy/cbio7501-pathmnist-resnet](https://github.com/hzzzzzhappy/cbio7501-pathmnist-resnet)
+[hzzzzzhappy/cbio7501-mnist-resnet](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet)
 
 ## Data and license
 
-I will use [PathMNIST from MedMNIST v2](https://zenodo.org/records/10519652), derived from [Kather et al.’s colorectal histology datasets](https://zenodo.org/records/1214456). The training and validation patches come from NCT-CRC-HE-100K. The 7,180 external test patches come from CRC-VAL-HE-7K. PathMNIST is distributed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+I will use the [MNIST handwritten digit dataset distributed by Keras](https://keras.io/api/datasets/mnist/). Yann LeCun and Corinna Cortes hold the dataset copyright. MNIST is available under [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/).

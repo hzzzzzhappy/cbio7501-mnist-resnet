@@ -1,23 +1,22 @@
-# Residual connections for colorectal tissue classification
+# Handwritten digit recognition with a ResNet
 
-[Read the one-page CBIO7501 capstone proposal](capstone-proposal.md).
+[Read the one-page CBIO7501 project description](capstone-proposal.md).
 
-This experiment compares a six-block ResNet with a plain CNN on the nine PathMNIST colorectal tissue classes. Both models have the same learned layers. The experimental change is adding the input of each block to its output. Each pair shares its initial weights, training subset, minibatch order and optimization settings.
+This project trains a small convolutional network with three residual blocks to classify handwritten digits from 0 through 9. A confusion matrix shows which digits the network mistakes for one another.
 
-## Run with Pixi
+## Reproduce the experiment
 
-From a clone of this repository on Apple Silicon macOS or x86-64 Linux, run:
+Clone the repository and run the following commands in its root directory. The Pixi lock file covers Apple Silicon macOS and x86-64 Linux.
 
 ```sh
 pixi install --locked
-pixi run smoke
 pixi run reproduce
 ```
 
-The smoke test uses tiny synthetic inputs and prints its results. The reproduce task downloads the official 28 × 28 PathMNIST archive, verifies its publisher-provided MD5, and runs the experiment on CPU. Keep the downloaded archive in `data/pathmnist.npz` to reuse it.
+The reproduce task downloads the [Keras MNIST archive](https://keras.io/api/datasets/mnist/), verifies its SHA-256 checksum, and trains on CPU for three epochs. A fixed seed (7501) splits the 60,000 training images into 55,000 training and 5,000 validation images. The checkpoint with the highest validation accuracy is evaluated on the 10,000 official test images.
 
-Both models train for eight epochs per seed, using a fixed subset of 900 training patches per class. For each model and seed, validation macro-F1 selects the checkpoint. The test set comes from a separate clinical center. The file `results/comparison.json` contains both test scores, the paired differences (ResNet minus plain CNN), and their mean. F1 is reported on a 0–1 scale. For example, a difference of 0.01 means one percentage point.
+The output file, `results/metrics.json`, contains test accuracy, a confusion matrix (rows are true digits, columns are predictions), and the five most common errors. For a quick installation check with synthetic inputs, run `pixi run smoke`.
 
-## Data and attribution
+## Data attribution
 
-PathMNIST is part of [MedMNIST v2 by Yang et al.](https://doi.org/10.5281/zenodo.10519652), based on [Kather et al.’s colorectal histology datasets](https://doi.org/10.5281/zenodo.1214456). Its license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The download contains 89,996 training, 10,004 validation, and 7,180 test images. The code selects a training subset; validation and test use their complete official splits.
+MNIST is derived from the original NIST digit datasets. The Keras documentation credits the data copyright to Yann LeCun and Corinna Cortes and identifies the license as [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The repository downloads the data on demand.

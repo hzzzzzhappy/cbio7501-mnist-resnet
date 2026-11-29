@@ -1,5 +1,5 @@
 [workspace]
-name = "cbio7501-pathmnist-resnet"
+name = "cbio7501-mnist-resnet"
 version = "0.1.0"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]

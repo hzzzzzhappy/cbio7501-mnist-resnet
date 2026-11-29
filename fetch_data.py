@@ -1,34 +1,34 @@
-"""Fetch and verify the original 28-pixel PathMNIST archive."""
+"""Fetch and verify the Keras MNIST handwritten digit archive."""
 import hashlib
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
 
-URL = "https://zenodo.org/records/10519652/files/pathmnist.npz?download=1"
-MD5 = "a8b06965200029087d5bd730944a56c1"
-DEST = Path("data/pathmnist.npz")
+URL = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz"
+SHA256 = "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1"
+DEST = Path("data/mnist.npz")
 
 
 def main():
     DEST.parent.mkdir(parents=True, exist_ok=True)
     if DEST.is_file():
         with DEST.open("rb") as saved:
-            if hashlib.file_digest(saved, "md5").hexdigest() == MD5:
+            if hashlib.file_digest(saved, "sha256").hexdigest() == SHA256:
                 print(f"Verified {DEST}")
                 return
 
-    request = Request(URL, headers={"User-Agent": "CBIO7501-PathMNIST/0.1"})
+    request = Request(URL, headers={"User-Agent": "CBIO7501-MNIST/0.1"})
     with NamedTemporaryFile(dir=DEST.parent, delete=False) as output:
         temporary = Path(output.name)
     try:
-        digest = hashlib.md5()
+        digest = hashlib.sha256()
         with urlopen(request, timeout=120) as response, temporary.open("wb") as output:
             while chunk := response.read(1024 * 1024):
                 digest.update(chunk)
                 output.write(chunk)
-        if digest.hexdigest() != MD5:
-            raise ValueError("Unexpected PathMNIST checksum. Please retry the download.")
+        if digest.hexdigest() != SHA256:
+            raise ValueError("Unexpected MNIST checksum. Please retry the download.")
         os.replace(temporary, DEST)
         print(f"Downloaded and verified {DEST}")
     finally:
