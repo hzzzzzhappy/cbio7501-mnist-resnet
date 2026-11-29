@@ -10,7 +10,7 @@ How accurately can the ResNet classify previously unseen handwriting, and which 
 
 ## GitHub repository
 
-[hzzzzzhappy/cbio7501-mnist-resnet](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet)
+[hzzzzzhappy/cbio7501-mnist-resnet](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet) · [Windows reproduction guide](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet#windows-reviewer-quick-start)
 
 ## Data and license
 
