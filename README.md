@@ -97,7 +97,7 @@ different path, and the numbers change. Measured so far:
 |---|---:|---:|---:|
 | linux-64, 2 cores, 4 threads (table above) | 95.70% | 84.72% | 0.800 |
 | Same machine, 1 thread | 95.90% | 81.98% | 0.758 |
-| GitHub Actions `ubuntu-latest` ([Reproduce run](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet/actions/runs/46297151458)) | 95.82% | 81.87% | 0.775 |
+| GitHub Actions `ubuntu-latest` ([Reproduce run in the original repository](https://github.com/hzzzzzhappy/cbio7501-mnist-resnet-old/actions/runs/46297151458)) | 95.82% | 81.87% | 0.775 |
 
 All three runs have the same most frequent error (adipose predicted as smooth
 muscle). So treat a **validation accuracy of 95–96.5%** and a **test accuracy
